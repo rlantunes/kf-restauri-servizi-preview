@@ -157,13 +157,36 @@
   @media (max-width:560px){.steps{grid-template-columns:1fr}}
 
   /* Gallery */
-  .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:40px}
+  .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:28px}
   .shot{position:relative;aspect-ratio:4/3;border-radius:12px;overflow:hidden;background:repeating-linear-gradient(135deg,var(--paper-2) 0 18px,#E8DFD2 18px 36px)}
   .shot img{width:100%;height:100%;object-fit:cover;position:relative;z-index:1}
   .shot .ph{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);font-size:13px;text-align:center;padding:12px}
   .shot figcaption{position:absolute;z-index:2;left:10px;bottom:10px;background:rgba(31,42,46,.82);color:#fff;font-size:13px;padding:5px 10px;border-radius:999px}
   .gallery-cta{margin-top:26px;text-align:center}
   @media (max-width:760px){.gallery{grid-template-columns:repeat(2,1fr)}}
+
+  /* Prima / dopo */
+  .pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:28px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:10px}
+  .pair:first-of-type{margin-top:40px}
+  .pair figure{position:relative;aspect-ratio:4/3;border-radius:12px;overflow:hidden;background:var(--paper-2)}
+  .pair img{width:100%;height:100%;object-fit:cover}
+  .tag{position:absolute;left:12px;top:12px;background:rgba(255,255,255,.95);color:var(--ink);font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:6px 12px;border-radius:999px}
+  .tag-dopo{background:var(--ink);color:#fff}
+  .pair-cap{grid-column:1/-1;padding:6px 8px 4px;color:var(--ink-2);font-size:15.5px}
+  .pair-cap strong{color:var(--ink)}
+  .shot-contain{background:#21503A}
+  .shot-contain img{object-fit:contain}
+  .sub{font-size:24px;margin:56px 0 18px}
+  .videos{display:grid;grid-template-columns:repeat(3,minmax(0,300px));gap:20px}
+  .vid{margin:0}
+  .vid video{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:14px;background:var(--ink);display:block}
+  .vid figcaption{font-size:14.5px;color:var(--ink-2);margin-top:8px}
+  @media (max-width:760px){
+    .pair{grid-template-columns:1fr 1fr;gap:6px;padding:6px}
+    .pair figure{aspect-ratio:3/4}
+    .videos{grid-template-columns:repeat(3,72%);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+    .vid{scroll-snap-align:start}
+  }
 
   /* Areas */
   .areas-box{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:start}
@@ -258,9 +281,7 @@
       </ul>
     </div>
     <div class="hero-visual">
-      <!-- arquivo: img/hero.jpg -->
-      <div class="ph">Foto in arrivo</div>
-      <img src="img/hero.jpg" alt="Imbianchino KF Restauri e Servizi al lavoro in un appartamento a Piacenza" onerror="this.remove()">
+      <img src="img/hero.jpg" alt="Balcone di casa indipendente restaurato da KF Restauri e Servizi" onerror="this.remove()">
       <div class="hero-badge">
         <b>0 €</b>
         <span><strong>Sopralluogo gratuito</strong><br>Veniamo a vedere il lavoro e ti diamo un preventivo chiaro.</span>
@@ -347,15 +368,33 @@
     <p class="eyebrow">Lavori realizzati</p>
     <h2>Prima e dopo</h2>
     <p class="lead">Alcuni dei lavori fatti a Piacenza e provincia. Altri ogni settimana sul nostro Instagram.</p>
-    <!-- Para trocar as fotos: coloque os arquivos em img/lavori/ com estes nomes (01.jpg … 09.jpg) e ajuste as legendas. -->
+
+    <!-- Para adicionar um trabalho: copie um bloco <article class="pair"> (antes/depois) ou <figure class="shot"> (foto única) e troque as imagens em img/lavori/ -->
+    <article class="pair">
+      <figure><img src="img/lavori/balcone-condominio-prima.jpg" alt="Balcone condominiale con frontalini rovinati e intonaco scrostato, prima del lavoro" loading="lazy"><span class="tag">Prima</span></figure>
+      <figure><img src="img/lavori/balcone-condominio-dopo.jpg" alt="Lo stesso balcone condominiale dopo il ripristino dei frontalini e la tinteggiatura" loading="lazy"><span class="tag tag-dopo">Dopo</span></figure>
+      <p class="pair-cap"><strong>Rifacimento balcone condominiale</strong> · ripristino frontalini e sottobalcone, tinteggiatura</p>
+    </article>
+
+    <article class="pair">
+      <figure><img src="img/lavori/balcone-casa-prima.jpg" alt="Frontalino di balcone con pittura e intonaco sfogliati, prima del restauro" loading="lazy"><span class="tag">Prima</span></figure>
+      <figure><img src="img/lavori/balcone-casa-dopo.jpg" alt="Balcone di casa indipendente dopo il rifacimento, sottobalcone bianco e pulito" loading="lazy"><span class="tag tag-dopo">Dopo</span></figure>
+      <p class="pair-cap"><strong>Restauro balcone casa indipendente</strong> · rimozione parti ammalorate, rasatura e pittura per esterni</p>
+    </article>
+
     <div class="gallery">
-      <figure class="shot"><div class="ph">Foto in arrivo</div><img src="img/lavori/01.jpg" alt="Imbiancatura soggiorno a Piacenza" loading="lazy" onerror="this.remove()"><figcaption>Imbiancatura · Piacenza</figcaption></figure>
-      <figure class="shot"><div class="ph">Foto in arrivo</div><img src="img/lavori/02.jpg" alt="Trattamento muffa in camera da letto" loading="lazy" onerror="this.remove()"><figcaption>Trattamento muffa</figcaption></figure>
-      <figure class="shot"><div class="ph">Foto in arrivo</div><img src="img/lavori/03.jpg" alt="Pavimento SPC effetto legno posato" loading="lazy" onerror="this.remove()"><figcaption>Pavimento SPC</figcaption></figure>
-      <figure class="shot"><div class="ph">Foto in arrivo</div><img src="img/lavori/04.jpg" alt="Rifacimento balcone" loading="lazy" onerror="this.remove()"><figcaption>Rifacimento balcone</figcaption></figure>
-      <figure class="shot"><div class="ph">Foto in arrivo</div><img src="img/lavori/05.jpg" alt="Restauro persiane in legno" loading="lazy" onerror="this.remove()"><figcaption>Restauro persiane</figcaption></figure>
-      <figure class="shot"><div class="ph">Foto in arrivo</div><img src="img/lavori/06.jpg" alt="Tinteggiatura facciata esterna" loading="lazy" onerror="this.remove()"><figcaption>Facciata esterna</figcaption></figure>
+      <figure class="shot shot-contain"><img src="img/lavori/finestre-legno.jpg" alt="Finestre in legno prima e dopo il restauro con nuova verniciatura" loading="lazy"><figcaption>Restauro finestre in legno</figcaption></figure>
+      <figure class="shot"><img src="img/lavori/frontalino-dettaglio.jpg" alt="Dettaglio di frontalino del balcone rasato e rifinito" loading="lazy"><figcaption>Frontalino rifatto · dettaglio</figcaption></figure>
+      <figure class="shot"><img src="img/lavori/parete-ufficio.jpg" alt="Parete di ufficio tinteggiata color tortora" loading="lazy"><figcaption>Tinteggiatura ufficio</figcaption></figure>
     </div>
+
+    <h3 class="sub">Dal cantiere</h3>
+    <div class="videos">
+      <figure class="vid"><video src="video/balcone-rasatura.mp4" poster="video/balcone-rasatura.jpg" controls muted playsinline preload="none"></video><figcaption>Rasatura frontalino balcone</figcaption></figure>
+      <figure class="vid"><video src="video/ringhiere-terrazzo.mp4" poster="video/ringhiere-terrazzo.jpg" controls muted playsinline preload="none"></video><figcaption>Verniciatura ringhiere del terrazzo</figcaption></figure>
+      <figure class="vid"><video src="video/soffitto-bagno.mp4" poster="video/soffitto-bagno.jpg" controls muted playsinline preload="none"></video><figcaption>Imbiancatura soffitto del bagno</figcaption></figure>
+    </div>
+
     <div class="gallery-cta">
       <a class="btn btn-ghost" href="https://www.instagram.com/kfrestaurieservizi" target="_blank" rel="noopener"><svg><use href="#i-ig"/></svg>Guarda tutti i lavori su Instagram</a>
     </div>
